@@ -1,0 +1,136 @@
+---
+title: Integrations and Connections
+description: Learn how to connect QIT with third-party services to enhance your therapy practice.
+---
+
+## Overview
+
+QIT supports seamless integrations with popular email providers, calendar services, webhooks, and external health record systems. These connections automate workflows, sync appointments, and ensure secure data sharing for your mental health practice.
+
+<Callout kind="info">
+Enable integrations in your QIT dashboard under Settings > Integrations.
+</Callout>
+
+## Email and Calendar Integrations
+
+Connect QIT to your email and calendar to automate appointment reminders and sync schedules.
+
+<Columns cols={2}>
+  <Card title="Email (Gmail/Outlook)" icon="mail" href="#email-setup">
+    Send automated therapy session confirmations and follow-ups.
+  </Card>
+  <Card title="Calendar (Google/Outlook)" icon="calendar" href="#calendar-setup">
+    Sync client appointments bidirectionally.
+  </Card>
+</Columns>
+
+### Email Setup
+
+<Tabs>
+  <Tab title="Gmail" icon="mail">
+    <Steps>
+      <Step title="Authorize QIT" icon="key">
+        Go to `https://dashboard.example.com/integrations/gmail` and sign in with your Google account.
+      </Step>
+      <Step title="Select Scopes">
+        Grant permissions for sending emails only.
+      </Step>
+      <Step title="Test Integration">
+        Send a test email from QIT dashboard.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Outlook" icon="microsoft">
+    <Steps>
+      <Step title="Authorize QIT" icon="key">
+        Visit `https://dashboard.example.com/integrations/outlook` and authenticate.
+      </Step>
+      <Step title="Configure Folders">
+        Specify inbox and sent folders.
+      </Step>
+      <Step title="Verify">
+        Check test email delivery.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+### Calendar Setup
+
+Follow similar authorization steps for Google Calendar or Outlook Calendar at `https://dashboard.example.com/integrations/calendar`.
+
+## Webhooks for Notifications
+
+Use webhooks to receive real-time updates on client progress, new intakes, or session completions.
+
+<Request tabs="JavaScript,cURL" show-lines={true}>
+  ```javascript
+  // Listen for webhook events
+  app.post('/webhook/qit', (req, res) => {
+    const event = req.body;
+    if (event.type === 'client_intake') {
+      console.log(`New intake: ${event.client.name}`);
+    }
+    res.status(200).send('OK');
+  });
+  ```
+  ```bash
+  curl -X POST https://your-webhook-url.com/webhook/qit \
+    -H "Content-Type: application/json" \
+    -d '{"type": "client_intake", "client": {"name": "Jane Doe"}}'
+  ```
+</Request>
+
+<ParamField path="webhook_url" param-type="string" required="true">
+  Your secure HTTPS endpoint to receive events.
+</ParamField>
+
+<ParamField body="event_type" param-type="string">
+  Types: `client_intake`, `session_completed`, `progress_update`.
+</ParamField>
+
+## External Health Record Systems
+
+Integrate with EHR systems like Epic or Cerner via API or HL7 FHIR standards.
+
+<Expandable title="Advanced EHR Configuration" default-open="false">
+  Configure OAuth2 at `https://api.example.com/ehr/connect`.
+  
+  ```javascript
+  const token = await fetch('https://api.example.com/oauth/token', {
+    method: 'POST',
+    headers: { 'Authorization': 'Basic ' + btoa('client_id:client_secret') },
+    body: new URLSearchParams({ grant_type: 'client_credentials' })
+  });
+  ```
+</Expandable>
+
+## Best Practices for Secure Data Sharing
+
+<Callout kind="alert" title="Security First">
+Always use HTTPS endpoints, validate payloads, and comply with GDPR/HIPAA for client data.
+</Callout>
+
+- Rotate webhook secrets regularly.
+- Limit scopes to minimal required permissions.
+- Log events without storing sensitive PII.
+
+```mermaid
+sequenceDiagram
+  participant QIT
+  participant EHR
+  participant Webhook
+  QIT->>Webhook: Client Event (POST)
+  Webhook->>QIT: 200 OK
+  QIT->>EHR: Sync Records (API)
+  EHR->>QIT: Confirmation
+```
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Set up your first integration.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Manage API keys securely.
+  </Card>
+</Columns>

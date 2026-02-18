@@ -1,0 +1,144 @@
+---
+title: Core Features of QIT
+description: Explore the essential tools in QIT for handling mental health workflows, from administration to monitoring.
+---
+
+## Overview
+
+QIT provides a comprehensive suite of tools designed for mental health professionals. You manage client dossiers, plan care trajectories, schedule appointments, and monitor progress—all in one secure platform. These features streamline your workflows, allowing you to focus on client care.
+
+<Columns cols={3}>
+  <Card title="Dossier Management" icon="database" href="#dossier-management">
+    Securely store and access client records with full audit trails.
+  </Card>
+  <Card title="Care Trajectories" icon="trending-up" href="#care-trajectories">
+    Build and track personalized treatment plans step by step.
+  </Card>
+  <Card title="Appointment Scheduling" icon="calendar" href="#appointments">
+    Handle bookings, intakes, and reminders effortlessly.
+  </Card>
+  <Card title="Client Monitoring" icon="activity" href="#monitoring">
+    Track self-help engagement and progress indicators.
+  </Card>
+</Columns>
+
+## Dossier Management and Client Records
+
+Maintain organized client files with QIT's dossier management. You create, update, and share records while ensuring compliance with privacy standards.
+
+<Image
+  src="https://static.wixstatic.com/media/de211a_9cec6980d4334c79888297a542e01393~mv2.webp/v1/fill/w_980,h_532,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Dossierbeheer_NL.webp"
+  alt="Screenshot of QIT dossier management interface"
+  width="980"
+  height="532"
+/>
+
+<Steps>
+  <Step title="Create a New Dossier" icon="plus">
+    Navigate to the client dashboard and select `New Client`.
+
+    ```
+
+    bash
+    # Example API call to create dossier
+    curl -X POST https://api.example.com/v1/dossiers \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"clientId": "client-123", "notes": "Initial intake"}'
+    ```
+  </Step>
+  <Step title="Add Records" icon="file-text">
+    Upload documents or enter session notes directly.
+  </Step>
+  <Step title="Share Securely" icon="share">
+    Generate time-limited links for collaborators.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always enable two-factor authentication for dossier access to protect sensitive data.
+</Callout>
+
+## Care Trajectory Planning and Tracking
+
+Design customized care paths for your clients. QIT lets you define milestones, assign tasks, and visualize progress.
+
+```mermaid
+graph TD
+    A[Intake] --> B[Plan Trajectory]
+    B --> C[Assign Tasks]
+    C --> D[Monitor Progress]
+    D --> E[Adjust Plan]
+    E --> D
+```
+
+<Tabs>
+  <Tab title="Planning" icon="map">
+    Use the trajectory builder to outline phases like assessment and therapy.
+  </Tab>
+  <Tab title="Tracking" icon="check-circle">
+    Clients check off tasks, and you review completion rates in real-time.
+  </Tab>
+</Tabs>
+
+## Appointment Scheduling and Intake Processes
+
+QIT's scheduling tools handle everything from intake forms to automated reminders. You set up availability, manage group sessions, and process new client sign-ups seamlessly.
+
+<Image
+  src="https://static.wixstatic.com/media/de211a_fddcbf987c3d43479a79f2af2b013a74~mv2.webp/v1/fill/w_980,h_532,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/NL%20-%20Afsprakenbeheer.webp"
+  alt="QIT appointment scheduling dashboard"
+  width="980"
+  height="532"
+/>
+
+<Expandable title="Advanced Scheduling Options" default-open="false">
+  Integrate with external calendars via `https://api.example.com/integrations/calendar`.
+
+  <CodeGroup tabs="Google Calendar,Outlook">
+    ```javascript
+    // Google Calendar integration
+    const event = await qitClient.createAppointment({
+      title: "Therapy Session",
+      start: "2024-10-15T10:00:00Z",
+      clientId: "client-123"
+    });
+    ```
+    ```javascript
+    // Outlook integration
+    await qitClient.syncOutlook({
+      calendarId: "outlook-cal-456",
+      token: "YOUR_OUTLOOK_TOKEN"
+    });
+    ```
+  </CodeGroup>
+</Expandable>
+
+## Self-Help Resources and Client Monitoring
+
+Empower clients with self-help modules while you monitor their engagement. Track metrics like module completion and mood logs.
+
+<Image
+  src="https://static.wixstatic.com/media/de211a_723af566d0ea4635a27bc6efc6dda95a~mv2.webp/v1/fill/w_980,h_532,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Monitoring.webp"
+  alt="QIT client monitoring and self-help dashboard"
+  width="980"
+  height="532"
+/>
+
+| Feature | Description | Benefits |
+|---------|-------------|----------|
+| Self-Help Modules | Interactive exercises and resources | Increases client independence |
+| Progress Dashboards | Visual charts of engagement | Quick insights for adjustments |
+| Alerts | Notifications for low activity | Proactive intervention |
+
+<Callout kind="success">
+  Over 1000 professionals trust QIT for streamlined mental health workflows.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="rocket" href="/quickstart">
+    Set up your first client in minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your account and API access.
+  </Card>
+</Columns>
